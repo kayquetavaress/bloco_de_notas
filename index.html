@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>kaycó — suas demandas em movimento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5.5h10M5 10h7M5 14.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="15" cy="14.5" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-name">kaycó<span>.</span></div>
+      </div>
+
+      <div class="side-label">Meu espaço</div>
+      <nav class="nav-list" aria-label="Filtrar demandas">
+        <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span> Todas as demandas <span class="nav-count" id="count-all">0</span></button>
+        <button class="nav-item" data-filter="planned"><span class="nav-icon">◷</span> Planejadas <span class="nav-count" id="count-planned">0</span></button>
+        <button class="nav-item" data-filter="doing"><span class="nav-icon">◉</span> Em tratamento <span class="nav-count" id="count-doing">0</span></button>
+        <button class="nav-item" data-filter="done"><span class="nav-icon">✓</span> Concluídas <span class="nav-count" id="count-done">0</span></button>
+      </nav>
+
+      <div class="sprint-side-head">
+        <div class="side-label">Sprints</div>
+        <button class="icon-button" id="add-sprint" aria-label="Criar sprint" title="Criar sprint">+</button>
+      </div>
+      <nav class="sprint-list" id="sprint-list" aria-label="Selecionar sprint"></nav>
+
+      <div class="sidebar-note">
+        <div class="sparkle" aria-hidden="true">✦</div>
+        <strong>Um passo de cada vez</strong>
+        <p>Quebre demandas grandes em pequenas entregas. O progresso acontece sprint a sprint.</p>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">Seu espaço&nbsp; / &nbsp;<strong>Visão geral</strong></div>
+        <div class="top-actions">
+          <div class="today" id="today"></div>
+          <div class="avatar" aria-label="Seu perfil kaycó">K</div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">Seu ritmo, suas conquistas</div>
+            <h1>Olá! Vamos tirar as ideias do papel?</h1>
+            <p class="subtitle">Organize suas demandas, foque no que importa e celebre cada entrega.</p>
+          </div>
+          <button class="primary-button" id="open-task"><span class="plus">+</span> Nova demanda</button>
+        </div>
+
+        <section class="stats" aria-label="Resumo das demandas">
+          <article class="stat-card"><div class="stat-icon purple">▦</div><div><span class="stat-value" id="stat-total">0</span><span class="stat-label">Demandas no total</span></div></article>
+          <article class="stat-card"><div class="stat-icon blue">◷</div><div><span class="stat-value" id="stat-planned">0</span><span class="stat-label">No planejamento</span></div></article>
+          <article class="stat-card"><div class="stat-icon amber">◉</div><div><span class="stat-value" id="stat-doing">0</span><span class="stat-label">Em andamento</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><span class="stat-value" id="stat-done">0</span><span class="stat-label">Já concluídas</span></div></article>
+        </section>
+
+        <section class="sprint-panel" aria-label="Progresso da sprint selecionada">
+          <div class="sprint-info">
+            <div class="sprint-emblem" aria-hidden="true">✦</div>
+            <div><h2 id="sprint-title">Sprint atual</h2><p id="sprint-subtitle">Pequenos passos, grandes avanços.</p></div>
+          </div>
+          <div class="sprint-progress">
+            <div class="progress-copy"><span>Progresso da sprint</span><strong id="progress-label">0%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </section>
+
+        <div class="board-toolbar">
+          <h2 class="board-title">Quadro de demandas <span class="board-hint">Arraste os cartões para atualizar o status</span></h2>
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" class="search-input" type="search" placeholder="Buscar demanda..." aria-label="Buscar demanda"></label>
+        </div>
+
+        <section class="board" aria-label="Quadro de demandas">
+          <section class="column" data-status="planned" aria-label="Demandas planejadas">
+            <div class="column-head"><div class="column-label"><span class="column-dot"></span> Planejadas</div><span class="column-count" id="column-planned">0</span></div>
+            <div class="task-list" id="list-planned"></div>
+          </section>
+          <section class="column" data-status="doing" aria-label="Demandas em tratamento">
+            <div class="column-head"><div class="column-label"><span class="column-dot"></span> Em tratamento</div><span class="column-count" id="column-doing">0</span></div>
+            <div class="task-list" id="list-doing"></div>
+          </section>
+          <section class="column" data-status="done" aria-label="Demandas concluídas">
+            <div class="column-head"><div class="column-label"><span class="column-dot"></span> Concluídas</div><span class="column-count" id="column-done">0</span></div>
+            <div class="task-list" id="list-done"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="task-dialog">
+    <div class="modal-head">
+      <div><h2>Nova demanda</h2><p>Defina o próximo passo. Você pode ajustar depois.</p></div>
+      <button class="close-button" id="close-task" aria-label="Fechar">×</button>
+    </div>
+    <form class="form" id="task-form">
+      <div class="field"><label for="task-title">O que precisa ser feito?</label><input id="task-title" name="title" maxlength="90" placeholder="Ex.: Preparar apresentação do projeto" required></div>
+      <div class="field"><label for="task-description">Uma pequena descrição <span style="font-weight:400;color:#9999aa">(opcional)</span></label><textarea id="task-description" name="description" maxlength="240" placeholder="Adicione contexto ou o próximo passo..."></textarea></div>
+      <div class="field-row">
+        <div class="field"><label for="task-sprint">Sprint</label><select id="task-sprint" name="sprint"></select></div>
+        <div class="field"><label for="task-priority">Prioridade</label><select id="task-priority" name="priority"><option value="media">Média</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></div>
+      </div>
+      <div class="modal-actions"><button class="secondary-button" type="button" id="cancel-task">Cancelar</button><button class="primary-button" type="submit">Adicionar demanda</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
